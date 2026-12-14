@@ -9,6 +9,11 @@ not every Switch model or Switchroot release.
 - Ubuntu 24.04.4 LTS, AArch64
 - Kernel `4.9.140-l4t`
 - Kernel modules in `/lib/modules/4.9.140-l4t`
+- Device-tree model `Nintendo Switch Lite`; compatible chain includes
+  `nvidia,vali`, `nintendo,hoag`, `nintendo,nx`, and `nvidia,tegra210b01`
+- Live display tree has Tegra210B01 display-controller and DSI nodes, each
+  also advertising the generic `nvidia,tegra210-dc` /
+  `nvidia,tegra210-dsi` compatible strings
 - KDE Plasma 5.27 on X11, started by SDDM
 - NVIDIA L4T BSP / proprietary Tegra userspace version `32.3.1`
 - Tegra device nodes are present, including `/dev/nvhost-gpu`,
@@ -60,6 +65,13 @@ A true upstream Omarchy port therefore needs either a demonstrated
 Hyprland-compatible display backend or a Switch Lite kernel/device-tree port
 with a working DRM/KMS display driver. Do not replace the working X11 session
 or boot files to attempt this without a recoverable test setup.
+
+The generic Tegra210 controller/DSI compatible strings are a useful lead:
+mainline Linux has Tegra DRM support for those hardware blocks. They do not
+prove that a mainline driver can bring up the Switch Lite panel. The running
+tree also contains Switchroot/NVIDIA-specific panel initialization and
+display properties, which may need conversion to the mainline DRM panel and
+device-tree bindings.
 
 ## Safe next steps
 
