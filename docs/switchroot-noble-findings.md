@@ -19,8 +19,12 @@ not every Switch model or Switchroot release.
 - The kernel config includes `CONFIG_DRM_TEGRA_UDRM=m`, but not
   `CONFIG_DRM_TEGRA`; the `tegra-udrm` module is installed and its device-tree
   node exists, but the module is not loaded
-- The installed Wayland compositor is KWin's preview package, but only a
-  Plasma X11 login session is configured
+- `nvidia-l4t-wayland` installs NVIDIA's EGL-Wayland external platform library
+- KWin Wayland is installed as a preview package, but only a Plasma X11 login
+  session is configured
+- A Wayland EGL platform is advertised; `eglinfo -p wayland` from SSH cannot
+  initialize because there is no active Wayland compositor socket. This is
+  inconclusive about starting a compositor.
 
 ## Consequences for Omarchy
 
@@ -37,20 +41,24 @@ node for NVIDIA userspace, but does not provide the DRM card/KMS path needed
 to drive a Wayland compositor directly. See the
 [Switchroot-era Tegra kernel implementation](https://github.com/OE4T/linux-tegra-4.9/blob/master/nvidia/drivers/gpu/drm/tegra_udrm/tegra_udrm_drv.c).
 
-This does not prove that no Wayland compositor can ever be made to run on
-Switchroot. It means a Wayland/Hyprland port must first demonstrate a
-compatible compositor, EGL integration, input, and display path on this exact
-kernel and driver release. Do not replace the working X11 session to attempt
-this without a recoverable test setup.
+The installed NVIDIA EGL-Wayland library leaves open a separate question:
+whether a Wayland compositor such as KWin can use this release's EGLStream
+path. That has not been tested. Even if it works, it does not establish that
+Hyprland can drive the display: Omarchy's stock Hyprland session needs a
+compatible output/KMS path, which this UDRM module does not provide.
+
+A true upstream Omarchy port therefore needs either a demonstrated
+Hyprland-compatible display backend or a Switch Lite kernel/device-tree port
+with a working DRM/KMS display driver. Do not replace the working X11 session
+or boot files to attempt this without a recoverable test setup.
 
 ## Safe next steps
 
 1. Keep Switchroot Ubuntu and its kernel/driver packages intact.
-2. Test graphics/compositor feasibility without changing the boot
-   configuration or installing an Omarchy session.
-3. If the stock compositor cannot run, decide whether to pursue a separate
-   experimental kernel/DRM effort or a clearly labeled Omarchy-inspired X11
-   desktop. The latter is not the upstream Omarchy desktop.
+2. Research a non-disruptive KWin/EGLStream feasibility test and Hyprland's
+   display backend requirements for this Tegra stack.
+3. If no compatible Hyprland display path exists, scope an experimental
+   Switch Lite kernel/device-tree DRM/KMS port before attempting a new image.
 4. Only after a viable display path is demonstrated, build an isolated Arch
    ARM userspace and integrate Omarchy components incrementally.
 
