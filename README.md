@@ -12,6 +12,13 @@ console-specific kernel, device tree, firmware, GPU/display stack, audio, and
 controller integration must come from a compatible Switchroot release and be
 validated on the device.
 
+The currently tested Switch Lite boots Switchroot Ubuntu Noble with its
+vendor-provided 4.9 L4T kernel and NVIDIA Xorg graphics stack. OpenGL
+acceleration works, but the kernel exposes no DRM devices. Omarchy's stock
+desktop is based on Hyprland and wlroots, so the current Switchroot setup is
+not a drop-in target for the upstream Omarchy desktop. See
+[`docs/switchroot-noble-findings.md`](docs/switchroot-noble-findings.md).
+
 The current scripts are deliberately non-destructive:
 
 - `scripts/build-arch-arm-rootfs.sh` verifies and extracts the generic
@@ -71,6 +78,11 @@ Neither command creates a bootable image or modifies the console.
 3. Build and validate an Arch ARM rootfs while preserving Switchroot's boot
    files and kernel modules.
 4. Add a separate-SD deployment flow only after the rootfs boots reliably.
+
+Do not install the generic Arch ARM kernel or Omarchy's installer onto the
+Switchroot system partition. The generic kernel is not built for this console,
+and Omarchy's installer is designed for supported machines, not for modifying
+the Switch's partition layout.
 
 ## Upstream references
 
