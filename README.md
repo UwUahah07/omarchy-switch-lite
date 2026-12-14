@@ -19,6 +19,11 @@ desktop is based on Hyprland and wlroots, so the current Switchroot setup is
 not a drop-in target for the upstream Omarchy desktop. See
 [`docs/switchroot-noble-findings.md`](docs/switchroot-noble-findings.md).
 
+A promising, unvalidated mainline-kernel candidate has a Switch Lite device
+tree and a defconfig enabling Tegra DRM, Nouveau, and the Switch DSI panel
+driver. It is not an official Switchroot release and has not been built or
+tested on this console; details and verification gates are documented below.
+
 The current scripts are deliberately non-destructive:
 
 - `scripts/build-arch-arm-rootfs.sh` verifies and extracts the generic
