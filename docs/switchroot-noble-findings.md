@@ -25,6 +25,11 @@ not every Switch model or Switchroot release.
 - A Wayland EGL platform is advertised; `eglinfo -p wayland` from SSH cannot
   initialize because there is no active Wayland compositor socket. This is
   inconclusive about starting a compositor.
+- A temporary, isolated KWin Wayland nested-X11 probe initialized the NVIDIA
+  driver but exited before startup: KWin reported that
+  `GL_OES_EGL_image` was missing and that compositing was unavailable. The
+  probe used the nested X11 backend, not a direct DRM backend, and its
+  temporary files were removed after the test.
 
 ## Consequences for Omarchy
 
@@ -46,6 +51,10 @@ whether a Wayland compositor such as KWin can use this release's EGLStream
 path. That has not been tested. Even if it works, it does not establish that
 Hyprland can drive the display: Omarchy's stock Hyprland session needs a
 compatible output/KMS path, which this UDRM module does not provide.
+
+The nested-X11 KWin failure is evidence of an additional userspace graphics
+compatibility problem, but it does not by itself prove that KWin's direct
+Wayland backend would fail. That backend needs a separate, recoverable test.
 
 A true upstream Omarchy port therefore needs either a demonstrated
 Hyprland-compatible display backend or a Switch Lite kernel/device-tree port
